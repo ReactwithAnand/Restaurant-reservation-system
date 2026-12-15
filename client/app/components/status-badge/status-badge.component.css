@@ -1,0 +1,6 @@
+.status-tag { display: inline-flex; align-items: center; gap: .38rem; border-radius: 99px; padding: .32rem .63rem; background: #eeeae2; color: #514d42; font-size: .75rem; line-height: 1.2; font-weight: 700; white-space: nowrap; }
+.status-tag::before { content: ''; width: .4rem; height: .4rem; border-radius: 50%; background: currentColor; }
+.status-available, .status-confirmed { background: #e5eedc; color: #36552c; }
+.status-reserved { background: #f6ead0; color: #765318; }
+.status-completed { background: #e3edf0; color: #355865; }
+.status-cancelled, .status-out_of_service { background: #f4e5df; color: #813c34; }

@@ -1,0 +1,14 @@
+<article class="table-card" ng-class="{ 'table-card-selected': $ctrl.selected, 'table-card-offline': $ctrl.table.availability === 'out_of_service' }">
+  <div class="table-card-top">
+    <div class="table-symbol" ng-class="{ 'table-symbol-wide': $ctrl.table.capacity > 2 }" aria-hidden="true"><span></span></div>
+    <status-badge status="$ctrl.table.availability"></status-badge>
+  </div>
+  <h3 ng-bind="$ctrl.table.name"></h3>
+  <p>Seats {{ $ctrl.table.capacity }}</p>
+  <button type="button" ng-if="$ctrl.selectable && $ctrl.table.availability === 'available'" class="btn btn-sm"
+    ng-class="$ctrl.selected ? 'btn-olive' : 'btn-outline-olive'" ng-disabled="$ctrl.disabled"
+    ng-attr-aria-pressed="{{ $ctrl.selected ? 'true' : 'false' }}" ng-attr-aria-label="Select {{ $ctrl.table.name }}"
+    ng-click="$ctrl.onSelect({table: $ctrl.table})">{{ $ctrl.selected ? 'Selected' : 'Select table' }}</button>
+  <button type="button" ng-if="$ctrl.onEdit" class="btn btn-sm btn-outline-olive" ng-disabled="$ctrl.disabled"
+    ng-attr-aria-label="Edit {{ $ctrl.table.name }}" ng-click="$ctrl.onEdit({table: $ctrl.table})">Edit table</button>
+</article>

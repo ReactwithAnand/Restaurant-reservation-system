@@ -1,0 +1,30 @@
+<section class="shell page-space" aria-labelledby="dashboard-title">
+  <header class="page-heading">
+    <h1 id="dashboard-title">Dashboard</h1>
+    <p>See reservation totals for a day of service.</p>
+  </header>
+  <p class="empty-state" role="status" ng-if="$ctrl.loading">Loading reservation totals…</p>
+  <div ng-if="$ctrl.error">
+    <p class="alert alert-danger" role="alert" ng-bind="$ctrl.error"></p>
+    <button class="btn btn-outline-olive" type="button" ng-click="$ctrl.load()">Try again</button>
+  </div>
+  <div ng-if="!$ctrl.loading && !$ctrl.error">
+    <div class="panel filter-bar dashboard-filters">
+      <div>
+        <label class="form-label" for="dashboard-date">Service date</label>
+        <input class="form-control" id="dashboard-date" type="date" ng-model="$ctrl.date"
+          ng-model-options="{timezone: 'UTC'}" ng-change="$ctrl.countReservations()" required>
+      </div>
+      <a class="btn btn-outline-olive" href="/admin/reservations">Manage reservations</a>
+      <a class="btn btn-outline-olive" href="/admin/table-layout">View table layout</a>
+    </div>
+    <p class="empty-state mt-3" ng-if="!$ctrl.date">Choose a service date to see totals.</p>
+    <div class="dashboard-grid" ng-if="$ctrl.date" aria-live="polite">
+      <article class="panel dashboard-count" ng-repeat="count in $ctrl.counts track by count.key">
+        <h2 ng-bind="count.name"></h2>
+        <p ng-bind="count.total"></p>
+        <div class="dashboard-accent" ng-class="'status-' + count.key" aria-hidden="true"></div>
+      </article>
+    </div>
+  </div>
+</section>

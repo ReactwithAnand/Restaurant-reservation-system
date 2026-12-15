@@ -1,0 +1,54 @@
+<section class="shell page-space" aria-labelledby="booking-title">
+  <header class="page-heading">
+    <h1 id="booking-title">Book a table</h1>
+    <p>Choose your date, seating time, and party size to find a table.</p>
+  </header>
+
+  <div class="panel booking-panel">
+    <p ng-if="$ctrl.loadingSettings" class="mb-0 muted" role="status">Loading the booking form…</p>
+    <div ng-if="$ctrl.settingsError">
+      <p class="alert alert-danger" role="alert" ng-bind="$ctrl.settingsError"></p>
+      <button type="button" class="btn btn-outline-olive" ng-click="$ctrl.loadSettings()">Try again</button>
+    </div>
+    <booking-form ng-if="$ctrl.settings" settings="$ctrl.settings" initial-criteria="$ctrl.initialCriteria" busy="$ctrl.searching || $ctrl.booking"
+      on-search="$ctrl.search(criteria)" on-change="$ctrl.resetSearch()"></booking-form>
+    <p class="booking-note" ng-if="$ctrl.settings">All times are in IST. Tables are reserved for {{ $ctrl.settings.durationMinutes }} minutes.</p>
+  </div>
+
+  <div id="booking-results">
+    <div class="alert alert-success booking-feedback" ng-if="$ctrl.confirmation" role="status">
+      <strong>Reservation confirmed.</strong>
+      Table {{ $ctrl.confirmation.tableNumber }} · {{ $ctrl.confirmation.dateLabel }} · {{ $ctrl.confirmation.timeLabel }}.
+      <a href="/my-reservations" class="alert-link">View my reservations</a>
+    </div>
+    <p class="alert alert-danger booking-feedback" ng-if="$ctrl.bookingError" role="alert" ng-bind="$ctrl.bookingError"></p>
+
+    <div class="booking-results" ng-if="$ctrl.criteria">
+      <div>
+        <div class="section-heading">
+          <h2>Available tables</h2>
+          <span class="muted" ng-if="!$ctrl.searching && !$ctrl.searchError">{{ $ctrl.tables.length }} {{ $ctrl.tables.length === 1 ? 'table' : 'tables' }}</span>
+        </div>
+        <p class="empty-state" ng-if="$ctrl.searching" role="status">Checking availability…</p>
+        <p class="alert alert-danger" ng-if="$ctrl.searchError" role="alert" ng-bind="$ctrl.searchError"></p>
+        <p class="empty-state" ng-if="!$ctrl.searching && !$ctrl.searchError && !$ctrl.tables.length">No tables fit your search. Try another seating time or party size.</p>
+        <div class="table-grid booking-grid" ng-if="$ctrl.tables.length">
+          <table-card ng-repeat="table in $ctrl.tables track by table.id" table="table" selectable="true"
+            selected="$ctrl.selected.id === table.id" disabled="$ctrl.booking" on-select="$ctrl.select(table)"></table-card>
+        </div>
+      </div>
+
+      <aside id="booking-summary" class="panel booking-summary" aria-label="Reservation details" tabindex="-1">
+        <h2>Your reservation</h2>
+        <dl>
+          <div><dt>Date</dt><dd>{{ $ctrl.seatingDate | date:'EEE, MMM d, y':'UTC' }}</dd></div>
+          <div><dt>Time</dt><dd>{{ $ctrl.timeLabel($ctrl.criteria.time) }}</dd></div>
+          <div><dt>Guests</dt><dd>{{ $ctrl.criteria.guests }}</dd></div>
+          <div><dt>Table</dt><dd ng-bind="$ctrl.selected.name || 'Choose a table'"></dd></div>
+        </dl>
+        <button type="button" class="btn btn-olive w-100" ng-disabled="!$ctrl.selected || $ctrl.booking || $ctrl.searching"
+          ng-click="$ctrl.confirm()">{{ $ctrl.booking ? 'Confirming…' : 'Confirm booking' }}</button>
+      </aside>
+    </div>
+  </div>
+</section>

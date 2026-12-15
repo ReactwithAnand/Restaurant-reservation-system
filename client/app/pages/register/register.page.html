@@ -1,0 +1,26 @@
+<section class="shell page-space" aria-labelledby="register-title">
+  <div class="account-panel panel">
+    <a href="/" class="back-link">← Home</a>
+    <h1 id="register-title">Create an account</h1>
+    <p class="muted">Book a table and manage your reservations.</p>
+    <p class="alert alert-danger" ng-if="$ctrl.error" role="alert" ng-bind="$ctrl.error"></p>
+    <form name="registration" novalidate ng-submit="$ctrl.submit(registration)" class="account-form">
+      <div>
+        <label class="form-label" for="register-name">Full name</label>
+        <input class="form-control" id="register-name" type="text" name="name" ng-model="$ctrl.form.name" autocomplete="name" minlength="2" maxlength="80" required>
+      </div>
+      <div>
+        <label class="form-label" for="register-email">Email address</label>
+        <input class="form-control" id="register-email" type="email" name="email" ng-model="$ctrl.form.email" autocomplete="username" maxlength="254" required>
+      </div>
+      <div>
+        <label class="form-label" for="register-password">Password</label>
+        <input class="form-control" id="register-password" type="password" name="password" ng-model="$ctrl.form.password" autocomplete="new-password" minlength="8" maxlength="128" aria-describedby="password-help" required>
+        <small class="muted" id="password-help">Use at least 8 characters.</small>
+      </div>
+      <p class="field-error" ng-if="registration.$submitted && registration.$invalid" role="alert">Check your name, email address, and password.</p>
+      <button class="btn btn-olive" type="submit" ng-disabled="$ctrl.saving">{{ $ctrl.saving ? 'Creating account…' : 'Create account' }}</button>
+    </form>
+    <p class="account-note">Already have an account? <a href="/login">Sign in</a></p>
+  </div>
+</section>

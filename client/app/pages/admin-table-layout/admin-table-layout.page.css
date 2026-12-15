@@ -1,0 +1,8 @@
+.layout-heading { margin-top: 1.65rem; }
+.table-editor { margin-top: 1rem; }
+.editor-fields { display: grid; grid-template-columns: 1fr 1fr 1.45fr; gap: .85rem; margin-top: 1rem; }
+.editor-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+@media (max-width: 540px) {
+  .editor-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .editor-fields > :last-child { grid-column: 1 / -1; }
+}

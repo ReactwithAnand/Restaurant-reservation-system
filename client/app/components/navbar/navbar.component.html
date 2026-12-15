@@ -1,0 +1,21 @@
+<header class="site-header">
+  <nav class="shell nav-inner" aria-label="Main navigation">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>The Olive Table</span>
+    </a>
+    <div class="nav-pages" ng-if="$ctrl.auth.user">
+      <a class="nav-page" ng-repeat="link in $ctrl.links[$ctrl.auth.user.role] track by link.path" ng-href="{{ link.path }}"
+        ng-class="{ 'is-active': $ctrl.isActive(link.path) }" ng-attr-aria-current="{{ $ctrl.isActive(link.path) ? 'page' : undefined }}">{{ link.label }}</a>
+    </div>
+    <div class="nav-account" ng-if="!$ctrl.loading && !$ctrl.auth.user">
+      <a class="nav-page sign-in-link" href="/login">Sign in</a>
+      <a class="btn btn-sm btn-olive" href="/book-table">Book a table</a>
+    </div>
+    <div class="nav-account" ng-if="$ctrl.auth.user">
+      <span class="account-name" ng-bind="$ctrl.auth.user.name"></span>
+      <button type="button" class="btn btn-sm btn-outline-olive" ng-disabled="$ctrl.signingOut" ng-click="$ctrl.logout()">Sign out</button>
+    </div>
+  </nav>
+  <p class="shell nav-error" ng-if="$ctrl.error" role="alert">{{ $ctrl.error }}</p>
+</header>

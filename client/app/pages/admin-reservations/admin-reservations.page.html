@@ -1,0 +1,34 @@
+<section class="shell page-space" aria-labelledby="manage-title">
+  <header class="page-heading">
+    <h1 id="manage-title">Manage reservations</h1>
+    <p>Find bookings by date or status and update them after service.</p>
+  </header>
+
+  <div class="panel filter-bar">
+    <div>
+      <label class="form-label" for="manage-date">Service date</label>
+      <input class="form-control" id="manage-date" type="date" ng-model="$ctrl.filters.date"
+        ng-model-options="{timezone: 'UTC'}" ng-change="$ctrl.applyFilters()">
+    </div>
+    <div>
+      <label class="form-label" for="manage-status">Status</label>
+      <select class="form-select" id="manage-status" ng-model="$ctrl.filters.status" ng-change="$ctrl.applyFilters()">
+        <option value="">All statuses</option><option value="confirmed">Confirmed</option>
+        <option value="completed">Completed</option><option value="cancelled">Cancelled</option>
+      </select>
+    </div>
+    <button type="button" class="btn btn-outline-olive" ng-click="$ctrl.clearFilters()">Clear filters</button>
+  </div>
+  <div class="mt-3">
+    <p class="alert alert-success" ng-if="$ctrl.notice" role="status" ng-bind="$ctrl.notice"></p>
+    <p class="alert alert-danger" ng-if="$ctrl.error" role="alert" ng-bind="$ctrl.error"></p>
+    <p class="empty-state" ng-if="$ctrl.loading" role="status">Loading reservations…</p>
+    <div ng-if="$ctrl.loadError">
+      <p class="alert alert-danger" role="alert" ng-bind="$ctrl.loadError"></p>
+      <button type="button" class="btn btn-outline-olive" ng-click="$ctrl.load()">Try again</button>
+    </div>
+    <reservation-list ng-if="!$ctrl.loading && !$ctrl.loadError" reservations="$ctrl.filtered" admin="true" busy="$ctrl.saving"
+      on-cancel="$ctrl.update(reservation, 'cancelled')" on-complete="$ctrl.update(reservation, 'completed')"
+      empty-text="No reservations match these filters."></reservation-list>
+  </div>
+</section>

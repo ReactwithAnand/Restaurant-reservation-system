@@ -1,0 +1,24 @@
+<form name="booking" novalidate ng-submit="$ctrl.search(booking)" class="booking-fields">
+  <div>
+    <label class="form-label" for="booking-date">Date</label>
+    <input id="booking-date" class="form-control" name="date" type="date" ng-model="$ctrl.date"
+      ng-model-options="{timezone: 'UTC'}" ng-attr-min="{{ $ctrl.settings.today }}" ng-change="$ctrl.changed()" ng-disabled="$ctrl.busy" required>
+  </div>
+  <div>
+    <label class="form-label" for="booking-time">Seating time</label>
+    <select id="booking-time" class="form-select" name="time" ng-model="$ctrl.time"
+      ng-options="slot as $ctrl.timeLabel(slot) for slot in $ctrl.times" ng-change="$ctrl.changed()" ng-disabled="$ctrl.busy" required>
+      <option value="">Choose a time</option>
+    </select>
+  </div>
+  <div>
+    <label class="form-label" for="booking-guests">Guests</label>
+    <input id="booking-guests" class="form-control" name="guests" type="number" inputmode="numeric"
+      min="1" ng-attr-max="{{ $ctrl.settings.maxGuests }}" step="1" ng-model="$ctrl.guests"
+      ng-change="$ctrl.changed()" ng-disabled="$ctrl.busy" required>
+  </div>
+  <button type="submit" class="btn btn-olive" ng-disabled="$ctrl.busy">Find a table</button>
+  <p class="field-error" ng-if="booking.$submitted && booking.$invalid" role="alert">
+    Choose a date with an available seating time and enter 1–{{ $ctrl.settings.maxGuests }} guests.
+  </p>
+</form>

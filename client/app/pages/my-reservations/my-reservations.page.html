@@ -1,0 +1,24 @@
+<section class="shell page-space" aria-labelledby="my-title">
+  <header class="page-heading heading-with-action">
+    <div><h1 id="my-title">My reservations</h1><p>Review your bookings or cancel an upcoming reservation.</p></div>
+    <a class="btn btn-olive" href="/book-table">Book a table</a>
+  </header>
+  <p class="alert alert-success" ng-if="$ctrl.notice" role="status" ng-bind="$ctrl.notice"></p>
+  <p class="alert alert-danger" ng-if="$ctrl.error" role="alert" ng-bind="$ctrl.error"></p>
+  <p class="empty-state" ng-if="$ctrl.loading" role="status">Loading your reservations…</p>
+  <div ng-if="$ctrl.loadError">
+    <p class="alert alert-danger" role="alert" ng-bind="$ctrl.loadError"></p>
+    <button class="btn btn-outline-olive" type="button" ng-click="$ctrl.load()">Try again</button>
+  </div>
+  <div class="page-sections" ng-if="!$ctrl.loading && !$ctrl.loadError">
+    <section aria-labelledby="upcoming-title">
+      <h2 id="upcoming-title">Upcoming</h2>
+      <reservation-list reservations="$ctrl.upcoming" busy="$ctrl.saving" on-cancel="$ctrl.cancel(reservation)"
+        empty-text="You have no upcoming reservations."></reservation-list>
+    </section>
+    <section aria-labelledby="past-title">
+      <h2 id="past-title">Past and cancelled</h2>
+      <reservation-list reservations="$ctrl.past" empty-text="Your reservation history will appear here."></reservation-list>
+    </section>
+  </div>
+</section>

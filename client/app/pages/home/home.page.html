@@ -1,0 +1,20 @@
+<div class="shell home-page">
+  <section class="hero" aria-labelledby="home-title">
+    <div class="hero-copy">
+      <h1 id="home-title">A place at<br>our table.</h1>
+      <p>Reservations for lunch and dinner.</p>
+      <a class="btn btn-gold hero-action" href="/book-table" ng-if="$ctrl.auth.user.role !== 'admin'">Book a table <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-gold hero-action" href="/admin/dashboard" ng-if="$ctrl.auth.user.role === 'admin'">Open dashboard <span aria-hidden="true">↗</span></a>
+    </div>
+    <img class="hero-image" src="/assets/images/dining-room.png" width="1536" height="1024" alt="A warmly lit dining room with olive banquettes and a table set for dinner">
+  </section>
+  <section class="visit-info" aria-labelledby="visit-title">
+    <h2 id="visit-title">Plan your visit</h2>
+    <dl class="visit-details" ng-if="$ctrl.settings">
+      <div><dt>Opening hours</dt><dd>Daily, {{ $ctrl.timeLabel($ctrl.settings.opensAt) }} – {{ $ctrl.timeLabel($ctrl.settings.closesAt) }} <span>(IST)</span></dd></div>
+      <div><dt>Time at your table</dt><dd>{{ $ctrl.settings.durationMinutes }} minutes per reservation</dd></div>
+    </dl>
+    <p class="muted mb-0" ng-if="!$ctrl.settings && !$ctrl.hoursError" role="status">Loading opening hours…</p>
+    <p class="muted mb-0" ng-if="$ctrl.hoursError" role="status" ng-bind="$ctrl.hoursError"></p>
+  </section>
+</div>

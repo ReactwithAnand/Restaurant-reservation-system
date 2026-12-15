@@ -1,0 +1,68 @@
+<section class="shell page-space" aria-labelledby="layout-title">
+  <header class="page-heading heading-with-action">
+    <div><h1 id="layout-title">Table layout</h1><p>Check seating availability and manage the dining room.</p></div>
+    <button class="btn btn-olive" type="button" ng-if="$ctrl.settings" ng-disabled="$ctrl.saving" ng-click="$ctrl.edit()">+ Add table</button>
+  </header>
+  <p class="empty-state" ng-if="$ctrl.loadingSettings && !$ctrl.settings" role="status">Loading the layout settings…</p>
+  <div ng-if="$ctrl.settingsError">
+    <p class="alert alert-danger" role="alert" ng-bind="$ctrl.settingsError"></p>
+    <button type="button" class="btn btn-outline-olive" ng-click="$ctrl.loadSettings()">Try again</button>
+  </div>
+  <div ng-if="$ctrl.settings">
+    <form name="layoutFilter" novalidate class="panel filter-bar" ng-submit="$ctrl.applyFilter(layoutFilter)">
+      <div>
+        <label class="form-label" for="layout-date">Service date</label>
+        <input class="form-control" id="layout-date" type="date" ng-model="$ctrl.date" ng-model-options="{timezone: 'UTC'}" required>
+      </div>
+      <div>
+        <label class="form-label" for="layout-time">Seating time (IST)</label>
+        <select class="form-select" id="layout-time" ng-model="$ctrl.time" ng-options="slot as $ctrl.timeLabel(slot) for slot in $ctrl.settings.slots" required></select>
+      </div>
+      <button type="submit" class="btn btn-outline-olive" ng-disabled="$ctrl.loadingTables || $ctrl.saving">Show tables</button>
+      <p class="field-error" role="alert" ng-if="layoutFilter.$submitted && layoutFilter.$invalid">Choose a service date and seating time.</p>
+    </form>
+
+    <div class="panel table-editor" ng-if="$ctrl.draft">
+      <h2>{{ $ctrl.draft.id ? 'Edit table' : 'Add a table' }}</h2>
+      <p class="alert alert-danger" role="alert" ng-if="$ctrl.editError" ng-bind="$ctrl.editError"></p>
+      <form name="tableEditor" novalidate ng-submit="$ctrl.save(tableEditor)">
+        <div class="editor-fields">
+          <div>
+            <label class="form-label" for="table-number">Table number</label>
+            <input class="form-control" id="table-number" type="number" min="1" max="999" step="1" ng-model="$ctrl.draft.number" required>
+          </div>
+          <div>
+            <label class="form-label" for="table-capacity">Seats</label>
+            <input class="form-control" id="table-capacity" type="number" min="1" ng-attr-max="{{ $ctrl.settings.maxGuests }}" step="1" ng-model="$ctrl.draft.capacity" required>
+          </div>
+          <div>
+            <label class="form-label" for="table-status">Service status</label>
+            <select class="form-select" id="table-status" ng-model="$ctrl.draft.status" required>
+              <option value="available">In service</option><option value="out_of_service">Out of service</option>
+            </select>
+          </div>
+        </div>
+        <p class="field-error" role="alert" ng-if="tableEditor.$submitted && tableEditor.$invalid">Enter a table number and a valid seating capacity.</p>
+        <div class="editor-actions">
+          <button type="submit" class="btn btn-olive" ng-disabled="$ctrl.saving">{{ $ctrl.saving ? 'Saving…' : 'Save table' }}</button>
+          <button type="button" class="btn btn-outline-olive" ng-disabled="$ctrl.saving" ng-click="$ctrl.closeEditor()">Close editor</button>
+        </div>
+      </form>
+    </div>
+
+    <p class="alert alert-success mt-3" role="status" ng-if="$ctrl.notice" ng-bind="$ctrl.notice"></p>
+    <div class="section-heading layout-heading">
+      <h2>Dining room</h2>
+      <span class="muted" ng-if="$ctrl.serviceDate">{{ $ctrl.serviceDate | date:'EEE, MMM d, y':'UTC' }} · {{ $ctrl.timeLabel($ctrl.serviceTime) }} IST</span>
+    </div>
+    <p class="empty-state" ng-if="$ctrl.loadingTables" role="status">Loading tables…</p>
+    <div ng-if="$ctrl.error">
+      <p class="alert alert-danger" role="alert" ng-bind="$ctrl.error"></p>
+      <button type="button" class="btn btn-outline-olive" ng-click="$ctrl.loadTables()">Try again</button>
+    </div>
+    <p class="empty-state" ng-if="!$ctrl.loadingTables && !$ctrl.error && !$ctrl.tables.length">No tables have been added.</p>
+    <div class="table-grid" ng-if="!$ctrl.loadingTables && !$ctrl.error && $ctrl.tables.length">
+      <table-card ng-repeat="table in $ctrl.tables track by table.id" table="table" disabled="$ctrl.saving" on-edit="$ctrl.edit(table)"></table-card>
+    </div>
+  </div>
+</section>

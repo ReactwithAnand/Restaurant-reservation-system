@@ -1,0 +1,21 @@
+<section class="shell page-space" aria-labelledby="login-title">
+  <div class="account-panel panel">
+    <a href="/" class="back-link">← Home</a>
+    <h1 id="login-title">Sign in</h1>
+    <p class="muted">Use your guest or staff account.</p>
+    <p class="alert alert-danger" ng-if="$ctrl.error" role="alert" ng-bind="$ctrl.error"></p>
+    <form name="login" novalidate ng-submit="$ctrl.submit(login)" class="account-form">
+      <div>
+        <label class="form-label" for="login-email">Email address</label>
+        <input class="form-control" id="login-email" type="email" name="email" ng-model="$ctrl.form.email" autocomplete="username" maxlength="254" required>
+      </div>
+      <div>
+        <label class="form-label" for="login-password">Password</label>
+        <input class="form-control" id="login-password" type="password" name="password" ng-model="$ctrl.form.password" autocomplete="current-password" maxlength="128" required>
+      </div>
+      <p class="field-error" ng-if="login.$submitted && login.$invalid" role="alert">Enter a valid email address and your password.</p>
+      <button class="btn btn-olive" type="submit" ng-disabled="$ctrl.saving">{{ $ctrl.saving ? 'Signing in…' : 'Sign in' }}</button>
+    </form>
+    <p class="account-note">New to The Olive Table? <a href="/register">Create an account</a></p>
+  </div>
+</section>

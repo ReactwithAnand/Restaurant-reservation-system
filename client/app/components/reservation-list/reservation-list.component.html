@@ -1,0 +1,20 @@
+<p class="empty-state" ng-if="!$ctrl.reservations.length" ng-bind="$ctrl.emptyText"></p>
+<ul class="reservation-list" ng-if="$ctrl.reservations.length">
+  <li class="reservation-row" ng-repeat="reservation in $ctrl.reservations track by reservation.id">
+    <div class="reservation-when">
+      <h3 ng-bind="reservation.dateLabel"></h3>
+      <p ng-bind="reservation.timeLabel"></p>
+    </div>
+    <div class="reservation-details">
+      <strong ng-if="$ctrl.admin" ng-bind="reservation.customerName"></strong>
+      <span>Table {{ reservation.tableNumber }} · {{ reservation.guests }} {{ reservation.guests === 1 ? 'guest' : 'guests' }}</span>
+    </div>
+    <status-badge status="reservation.status"></status-badge>
+    <div class="reservation-actions" ng-if="$ctrl.canCancel(reservation) || ($ctrl.onComplete && reservation.status === 'confirmed')">
+      <button type="button" class="btn btn-sm btn-outline-olive" ng-disabled="$ctrl.busy" ng-click="$ctrl.onComplete({reservation: reservation})"
+        ng-if="$ctrl.onComplete && reservation.status === 'confirmed'">Mark completed</button>
+      <button type="button" class="btn btn-sm btn-outline-clay" ng-disabled="$ctrl.busy" ng-click="$ctrl.onCancel({reservation: reservation})"
+        ng-if="$ctrl.canCancel(reservation)">Cancel reservation</button>
+    </div>
+  </li>
+</ul>

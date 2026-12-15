@@ -1,0 +1,11 @@
+.booking-note { font-size: .82rem; color: var(--muted); margin: .85rem 0 0; }
+.booking-feedback { margin: 1.15rem 0 0; }
+.booking-results { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, .38fr); gap: 1.25rem; align-items: start; margin-top: 1.8rem; }
+.booking-grid { grid-template-columns: repeat(auto-fit, minmax(min(10.25rem, 100%), 1fr)); }
+.booking-summary { background: #efefe4; border-color: #dddfca; }
+.booking-summary h2 { font-size: 1.65rem; }
+.booking-summary dl { margin: .85rem 0 1.05rem; }
+.booking-summary dl div { display: flex; gap: .7rem; justify-content: space-between; border-bottom: 1px solid #dddfca; padding-block: .55rem; }
+.booking-summary dt { color: var(--muted); font-size: .86rem; font-weight: 500; }
+.booking-summary dd { margin: 0; font-size: .88rem; font-weight: 700; text-align: right; }
+@media (max-width: 760px) { .booking-results { grid-template-columns: minmax(0, 1fr); } }
